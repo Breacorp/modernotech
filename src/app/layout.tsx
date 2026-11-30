@@ -1,12 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit } from "next/font/google";
 import { ModernoAuthProvider } from "../hooks/useModernoAuth";
+import { MotionProvider } from "@moderno/motion";
 import "./globals.css";
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Moderno Tech — Tecnología para un mundo más moderno",
@@ -121,8 +116,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={outfit.className}>
-        <ModernoAuthProvider>{children}</ModernoAuthProvider>
+      <body className="font-sans antialiased">
+        <MotionProvider>
+          <ModernoAuthProvider>{children}</ModernoAuthProvider>
+        </MotionProvider>
       </body>
     </html>
   );

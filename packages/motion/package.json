@@ -1,0 +1,21 @@
+{
+  "name": "@moderno/motion",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "sideEffects": false,
+  "dependencies": {
+    "framer-motion": "^12.38.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moderno/moderno-hub.git"
+  }
+}
+

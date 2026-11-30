@@ -1,4 +1,5 @@
 import React from "react";
+import { ScrollProgress } from "@moderno/motion";
 import { ModernoBackground } from "../components/ModernoBackground";
 import { ModernoNavbar } from "../components/ModernoNavbar";
 import { Hero } from "../components/Hero";
@@ -13,6 +14,7 @@ import { Footer } from "../components/Footer";
 export default function Home() {
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[var(--moderno-background-alt)] text-[var(--moderno-text)]">
+      <ScrollProgress />
       <a href="#main-content" className="skip-link">
         Saltar al contenido
       </a>

@@ -1,4 +1,5 @@
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { isAllowedModernoHostname } from './security';
 
 export const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder.supabase.co';
 
@@ -11,7 +12,7 @@ if (typeof window !== 'undefined' && SUPABASE_URL === 'https://placeholder.supab
 export function getSharedCookieDomain(): string | undefined {
   if (typeof window === 'undefined') return undefined;
   const hostname = window.location.hostname;
-  if (hostname.endsWith('moderno.com.ar')) return '.moderno.com.ar';
+  if (isAllowedModernoHostname(hostname)) return '.moderno.com.ar';
   return undefined;
 }
 

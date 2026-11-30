@@ -1,5 +1,7 @@
 // Exportaciones principales del módulo de autenticación centralizada
 export * from './src/client';
+export * from './src/security';
+export * from './src/contracts';
 export * from './src/redirects';
 export * from './src/useModernoAuth';
 export * from './src/components';

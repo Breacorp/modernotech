@@ -19,7 +19,8 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@moderno/motion": ["./packages/motion/index.ts"]
     }
   },
   "include": [

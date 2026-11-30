@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 // SSO Sync
 const nextConfig: NextConfig = {
-  /* config options here */
+  transpilePackages: ["@moderno/motion"],
 };
 
 export default nextConfig;
