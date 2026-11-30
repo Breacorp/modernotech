@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { InteractiveGlow, TiltCard } from "@moderno/motion";
+import { InteractiveGlow, LightSweep, TiltCard } from "@moderno/motion";
 import { ProductItem } from "../types/products";
 import { ModernoBadge } from "./ModernoBadge";
 import { ProductIcon } from "./ProductIcon";
@@ -16,12 +16,13 @@ export const ModernoProductCard: React.FC<ModernoProductCardProps> = ({
   return (
     <TiltCard maxTilt={6} scale={1.02} className="h-full">
       <InteractiveGlow className="h-full rounded-2xl">
-        <a
-          href={product.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="moderno-focus group flex h-full flex-col rounded-2xl border border-white/[0.075] bg-white/[0.022] p-6 transition-all duration-200 hover:border-white/[0.18] hover:bg-white/[0.045] hover:shadow-[0_12px_32px_-8px_rgba(20,44,70,0.45)] sm:p-7"
-        >
+        <LightSweep className="h-full rounded-2xl">
+          <a
+            href={product.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="moderno-focus group flex h-full flex-col rounded-2xl border border-white/[0.075] bg-white/[0.022] p-6 transition-all duration-200 hover:border-white/[0.18] hover:bg-white/[0.045] hover:shadow-[0_12px_32px_-8px_rgba(20,44,70,0.45)] sm:p-7"
+          >
       <div className="flex items-start justify-between gap-4">
         <span
           className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.035] text-[var(--moderno-accent-light)]"
@@ -63,7 +64,8 @@ export const ModernoProductCard: React.FC<ModernoProductCardProps> = ({
         </span>
       </div>
       <span className="sr-only"> (abre en una nueva pestaña)</span>
-        </a>
+          </a>
+        </LightSweep>
       </InteractiveGlow>
     </TiltCard>
   );

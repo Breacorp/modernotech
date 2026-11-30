@@ -49,9 +49,17 @@ export {
   TextReveal,
   InteractiveGlow,
   ScrollProgress,
+  LightSweep,
+  ScrollTransform,
+  ParallaxLayer,
+  SmoothMaskReveal,
   type AmbientBackgroundProps,
   type TextRevealProps,
   type InteractiveGlowProps,
   type ScrollProgressProps,
+  type LightSweepProps,
+  type ScrollTransformProps,
+  type ParallaxLayerProps,
+  type SmoothMaskRevealProps,
 } from "./effects";
 

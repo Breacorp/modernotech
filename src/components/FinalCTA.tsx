@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { MagneticButton, Reveal } from "@moderno/motion";
+import { MagneticButton, Reveal, ScrollTransform } from "@moderno/motion";
 import { useModernoAuth } from "../hooks/useModernoAuth";
 import { ModernoButton } from "./ModernoButton";
 
@@ -15,10 +15,16 @@ export const FinalCTA: React.FC = () => {
       className="relative z-10 mx-auto max-w-6xl scroll-mt-24 px-5 pb-24 pt-8 sm:px-8 lg:px-10 lg:pb-32"
     >
       <div className="relative overflow-hidden border-t border-white/[0.06] pt-16 text-center sm:pt-20">
-        <div
-          className="pointer-events-none absolute left-1/2 top-0 h-56 w-[36rem] max-w-full -translate-x-1/2 rounded-full bg-[var(--moderno-accent)]/[0.055] blur-3xl"
-          aria-hidden="true"
-        />
+        <ScrollTransform
+          scaleRange={[0.85, 1.15]}
+          opacityRange={[0.35, 1]}
+          className="pointer-events-none"
+        >
+          <div
+            className="pointer-events-none absolute left-1/2 top-0 h-56 w-[36rem] max-w-full -translate-x-1/2 rounded-full bg-[var(--moderno-accent)]/[0.08] blur-3xl"
+            aria-hidden="true"
+          />
+        </ScrollTransform>
         <div className="relative">
           <Reveal>
             <h2

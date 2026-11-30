@@ -1,5 +1,12 @@
 import React from "react";
-import { AmbientBackground, FadeIn, MagneticButton, Reveal, TextReveal } from "@moderno/motion";
+import {
+  AmbientBackground,
+  FadeIn,
+  MagneticButton,
+  ParallaxLayer,
+  Reveal,
+  TextReveal,
+} from "@moderno/motion";
 import { ModernoButton } from "./ModernoButton";
 import { HeroVisual } from "./HeroVisual";
 
@@ -60,9 +67,11 @@ export const Hero: React.FC = () => {
           </Reveal>
         </div>
 
-        <FadeIn immediate delay={0.18} duration="section">
-          <HeroVisual />
-        </FadeIn>
+        <ParallaxLayer speed={0.08}>
+          <FadeIn immediate delay={0.18} duration="section">
+            <HeroVisual />
+          </FadeIn>
+        </ParallaxLayer>
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { motion, useScroll, useSpring } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { MOTION_DURATIONS, MOTION_EASINGS, MOTION_VIEWPORT } from "./presets";
 import { useModernoMotion } from "./core";
 
@@ -170,6 +170,180 @@ export function ScrollProgress({ className }: ScrollProgressProps) {
       style={{ scaleX }}
       className={`pointer-events-none fixed left-0 right-0 top-0 z-50 h-[2px] origin-left bg-[var(--moderno-accent-light,#60a5fa)]/70 ${className ?? ""}`}
     />
+  );
+}
+
+export interface LightSweepProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+/**
+ * Reflejo de luz diagonal que recorre la superficie al pasar el cursor.
+ * Se desactiva automáticamente en dispositivos táctiles o con prefers-reduced-motion.
+ */
+export function LightSweep({ children, className }: LightSweepProps) {
+  const { prefersReducedMotion, isTouchDevice, disabled } = useModernoMotion();
+  const [sweeping, setSweeping] = useState(false);
+
+  const interactive = !prefersReducedMotion && !isTouchDevice && !disabled;
+
+  if (!interactive) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <div
+      onMouseEnter={() => setSweeping(true)}
+      onMouseLeave={() => setSweeping(false)}
+      className={`relative overflow-hidden ${className ?? ""}`}
+    >
+      <motion.div
+        aria-hidden="true"
+        initial={{ x: "-120%", opacity: 0 }}
+        animate={
+          sweeping
+            ? { x: "140%", opacity: [0, 0.55, 0] }
+            : { x: "-120%", opacity: 0 }
+        }
+        transition={{
+          duration: 0.75,
+          ease: MOTION_EASINGS.easeOut,
+        }}
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.12] to-transparent"
+      />
+      {children}
+    </div>
+  );
+}
+
+export interface ScrollTransformProps {
+  children: React.ReactNode;
+  yRange?: [number, number];
+  xRange?: [number, number];
+  scaleRange?: [number, number];
+  rotateRange?: [number, number];
+  opacityRange?: [number, number];
+  className?: string;
+}
+
+/**
+ * Vincula escala, rotación, opacidad y desplazamiento al progreso real del scroll.
+ */
+export function ScrollTransform({
+  children,
+  yRange = [0, 0],
+  xRange = [0, 0],
+  scaleRange = [1, 1],
+  rotateRange = [0, 0],
+  opacityRange = [1, 1],
+  className,
+}: ScrollTransformProps) {
+  const { prefersReducedMotion, disabled } = useModernoMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+
+  const y = useTransform(scrollYProgress, [0, 1], yRange);
+  const x = useTransform(scrollYProgress, [0, 1], xRange);
+  const scale = useTransform(scrollYProgress, [0, 1], scaleRange);
+  const rotate = useTransform(scrollYProgress, [0, 1], rotateRange);
+  const opacity = useTransform(scrollYProgress, [0, 1], opacityRange);
+
+  if (prefersReducedMotion || disabled) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <div ref={ref} className={className}>
+      <motion.div style={{ y, x, scale, rotate, opacity }}>
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+export interface ParallaxLayerProps {
+  children: React.ReactNode;
+  speed?: number;
+  direction?: "vertical" | "horizontal";
+  className?: string;
+}
+
+/**
+ * Genera planos de profundidad con desplazamiento diferencial respecto al scroll.
+ * Se desactiva en dispositivos táctiles y con prefers-reduced-motion.
+ */
+export function ParallaxLayer({
+  children,
+  speed = 0.12,
+  direction = "vertical",
+  className,
+}: ParallaxLayerProps) {
+  const { prefersReducedMotion, isTouchDevice, disabled } = useModernoMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+
+  const range = 120 * speed;
+  const offset = useTransform(scrollYProgress, [0, 1], [-range, range]);
+
+  if (prefersReducedMotion || isTouchDevice || disabled) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <div ref={ref} className={className}>
+      <motion.div style={direction === "vertical" ? { y: offset } : { x: offset }}>
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+export interface SmoothMaskRevealProps {
+  children: React.ReactNode;
+  delay?: number;
+  immediate?: boolean;
+  className?: string;
+}
+
+/**
+ * Revelado progresivo mediante máscara suave (clip-path) y opacidad.
+ */
+export function SmoothMaskReveal({
+  children,
+  delay = 0,
+  immediate = false,
+  className,
+}: SmoothMaskRevealProps) {
+  const { prefersReducedMotion, disabled } = useModernoMotion();
+
+  if (prefersReducedMotion || disabled) {
+    return <div className={className}>{children}</div>;
+  }
+
+  const target = { opacity: 1, clipPath: "inset(0% 0% 0% 0%)" };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, clipPath: "inset(8% 0% 0% 0%)" }}
+      {...(immediate
+        ? { animate: target }
+        : { whileInView: target, viewport: MOTION_VIEWPORT })}
+      transition={{
+        duration: MOTION_DURATIONS.section,
+        delay,
+        ease: MOTION_EASINGS.easeOut,
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
   );
 }
 

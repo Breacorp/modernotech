@@ -1,5 +1,5 @@
 import React from "react";
-import { FadeIn, Reveal, ScrollProgress } from "@moderno/motion";
+import { FadeIn, Reveal, ScrollProgress, SmoothMaskReveal } from "@moderno/motion";
 import { ModernoBackground } from "../components/ModernoBackground";
 import { ModernoNavbar } from "../components/ModernoNavbar";
 import { Hero } from "../components/Hero";
@@ -30,12 +30,12 @@ export default function Home() {
         <Reveal>
           <ProductCatalog />
         </Reveal>
-        <Reveal>
+        <SmoothMaskReveal>
           <PhilosophySection />
-        </Reveal>
-        <Reveal>
+        </SmoothMaskReveal>
+        <SmoothMaskReveal>
           <RoadmapSection />
-        </Reveal>
+        </SmoothMaskReveal>
         <FinalCTA />
       </main>
 

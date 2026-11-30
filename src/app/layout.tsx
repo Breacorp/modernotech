@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit } from "next/font/google";
+import localFont from "next/font/local";
 import { ModernoAuthProvider } from "../hooks/useModernoAuth";
 import { MotionProvider } from "@moderno/motion";
 import "./globals.css";
 
-const outfit = Outfit({
-  subsets: ["latin"],
+const outfit = localFont({
+  src: "./fonts/Outfit-Variable.ttf",
+  weight: "100 900",
   display: "swap",
 });
 

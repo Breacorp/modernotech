@@ -1,6 +1,7 @@
 import React from "react";
-import { Reveal, Stagger, StaggerItem } from "@moderno/motion";
+import { ParallaxLayer, Reveal, Stagger, StaggerItem } from "@moderno/motion";
 import { PRODUCT_AREAS } from "../data/products";
+import { EcosystemOrbit } from "./EcosystemOrbit";
 import { ProductIcon } from "./ProductIcon";
 
 export const EcosystemOverview: React.FC = () => {
@@ -12,22 +13,25 @@ export const EcosystemOverview: React.FC = () => {
     >
       <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <Reveal>
-            <h2
-              id="ecosystem-overview-heading"
-              className="text-balance text-4xl font-medium leading-[1.04] tracking-[-0.045em] text-[var(--moderno-text)] sm:text-5xl"
-            >
-              Un ecosistema,
-              <br />
-              cinco áreas.
-            </h2>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <p className="mt-5 max-w-md text-pretty text-[15px] font-light leading-relaxed text-[var(--moderno-text-muted)] sm:text-base">
-              Productos independientes que comparten una misma identidad, acceso
-              y estándar de calidad.
-            </p>
-          </Reveal>
+          <ParallaxLayer speed={0.06}>
+            <Reveal>
+              <h2
+                id="ecosystem-overview-heading"
+                className="text-balance text-4xl font-medium leading-[1.04] tracking-[-0.045em] text-[var(--moderno-text)] sm:text-5xl"
+              >
+                Un ecosistema,
+                <br />
+                cinco áreas.
+              </h2>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <p className="mt-5 max-w-md text-pretty text-[15px] font-light leading-relaxed text-[var(--moderno-text-muted)] sm:text-base">
+                Productos independientes que comparten una misma identidad, acceso
+                y estándar de calidad.
+              </p>
+            </Reveal>
+            <EcosystemOrbit />
+          </ParallaxLayer>
         </div>
 
         <Stagger>
