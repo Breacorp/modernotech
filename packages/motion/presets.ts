@@ -15,19 +15,19 @@ export const MOTION_DURATIONS = {
 } as const;
 
 export const MOTION_STAGGER = {
-  /** Intervalo estándar entre elementos hermanos: 70ms */
-  default: 0.07,
-  /** Intervalo compacto para listas densas: 45ms */
-  tight: 0.045,
+  /** Intervalo estándar entre elementos hermanos: 85ms */
+  default: 0.085,
+  /** Intervalo compacto para listas densas: 55ms */
+  tight: 0.055,
   /** Intervalo amplio para secciones editoriales: 100ms */
   relaxed: 0.1,
 } as const;
 
 export const MOTION_DISTANCES = {
-  /** Desplazamiento vertical sutil (20–32px) */
-  revealY: 24,
+  /** Desplazamiento vertical perceptible (35–45px) */
+  revealY: 38,
   /** Desplazamiento horizontal para SlideIn */
-  slideX: 28,
+  slideX: 32,
 } as const;
 
 /**

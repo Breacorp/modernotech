@@ -1,5 +1,5 @@
 import React from "react";
-import { ScrollProgress } from "@moderno/motion";
+import { FadeIn, Reveal, ScrollProgress } from "@moderno/motion";
 import { ModernoBackground } from "../components/ModernoBackground";
 import { ModernoNavbar } from "../components/ModernoNavbar";
 import { Hero } from "../components/Hero";
@@ -23,15 +23,25 @@ export default function Home() {
 
       <main id="main-content" tabIndex={-1} className="relative z-10 outline-none">
         <Hero />
-        <BusinessModelSection />
+        <Reveal>
+          <BusinessModelSection />
+        </Reveal>
         <EcosystemOverview />
-        <ProductCatalog />
-        <PhilosophySection />
-        <RoadmapSection />
+        <Reveal>
+          <ProductCatalog />
+        </Reveal>
+        <Reveal>
+          <PhilosophySection />
+        </Reveal>
+        <Reveal>
+          <RoadmapSection />
+        </Reveal>
         <FinalCTA />
       </main>
 
-      <Footer />
+      <FadeIn>
+        <Footer />
+      </FadeIn>
     </div>
   );
 }

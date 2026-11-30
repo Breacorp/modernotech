@@ -1,5 +1,5 @@
 import React from "react";
-import { AmbientBackground, FadeIn, MagneticButton, Reveal } from "@moderno/motion";
+import { AmbientBackground, FadeIn, MagneticButton, Reveal, TextReveal } from "@moderno/motion";
 import { ModernoButton } from "./ModernoButton";
 import { HeroVisual } from "./HeroVisual";
 
@@ -12,14 +12,14 @@ export const Hero: React.FC = () => {
       <AmbientBackground />
       <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1.08fr)_minmax(360px,0.92fr)] lg:gap-12">
         <div className="max-w-2xl">
-          <Reveal immediate duration="emphasis">
+          <TextReveal immediate>
             <h1 className="text-balance text-5xl font-medium leading-[0.98] tracking-[-0.055em] text-[var(--moderno-text)] sm:text-6xl lg:text-7xl">
               Tecnología para un mundo{" "}
               <span className="text-[var(--moderno-accent-light)]">
                 más moderno.
               </span>
             </h1>
-          </Reveal>
+          </TextReveal>
 
           <Reveal immediate delay={0.1} duration="emphasis">
             <p className="mt-7 max-w-xl text-pretty text-base font-light leading-relaxed text-[var(--moderno-text-muted)] sm:text-lg">
@@ -32,7 +32,7 @@ export const Hero: React.FC = () => {
 
           <Reveal immediate delay={0.2} duration="standard">
             <div className="mt-9 inline-block">
-              <MagneticButton>
+              <MagneticButton strength={0.32}>
                 <ModernoButton
                   href="#ecosistema"
                   size="lg"

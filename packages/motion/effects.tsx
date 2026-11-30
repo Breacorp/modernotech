@@ -22,18 +22,32 @@ export function AmbientBackground({ className }: AmbientBackgroundProps) {
       className={`pointer-events-none absolute inset-0 overflow-hidden ${className ?? ""}`}
     >
       <motion.div
-        initial={{ opacity: 0.45, scale: 1 }}
+        initial={{ opacity: 0.55, scale: 1 }}
         animate={
           prefersReducedMotion || disabled
-            ? { opacity: 0.45, scale: 1 }
-            : { opacity: [0.4, 0.65, 0.4], scale: [1, 1.04, 1] }
+            ? { opacity: 0.55, scale: 1 }
+            : { opacity: [0.5, 0.8, 0.5], scale: [1, 1.06, 1] }
         }
         transition={{
-          duration: 9,
+          duration: 8,
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute -top-32 left-1/2 h-[28rem] w-[48rem] -translate-x-1/2 rounded-full bg-[#142C46]/30 blur-3xl"
+        className="absolute -top-36 left-1/2 h-[30rem] w-[52rem] -translate-x-1/2 rounded-full bg-[#142C46]/55 blur-3xl"
+      />
+      <motion.div
+        initial={{ opacity: 0.25 }}
+        animate={
+          prefersReducedMotion || disabled
+            ? { opacity: 0.25 }
+            : { opacity: [0.2, 0.4, 0.2] }
+        }
+        transition={{
+          duration: 10,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="absolute -top-12 left-1/2 h-[18rem] w-[32rem] -translate-x-1/2 rounded-full bg-sky-500/10 blur-3xl"
       />
     </div>
   );
