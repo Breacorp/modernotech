@@ -15,7 +15,6 @@ interface EcosystemModule {
 
 const ECOSYSTEM_MODULES: EcosystemModule[] = [
   { id: "access", name: "Moderno Access", x: 50, y: 12 },
-  { id: "tracker", name: "Moderno Tracker", x: 84, y: 31 },
   { id: "ai", name: "Moderno AI", x: 84, y: 69 },
   { id: "cloud", name: "Moderno Cloud", x: 50, y: 88 },
   { id: "mercato", name: "Moderno Mercato", x: 16, y: 69 },

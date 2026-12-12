@@ -20,7 +20,18 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
-      "@moderno/motion": ["./packages/motion/index.ts"]
+      "@moderno/ui": ["./packages/ui/index.tsx"],
+      "@moderno/motion": ["./packages/motion/index.ts"],
+      "@moderno/theme": ["./packages/theme/index.ts"],
+      "@moderno/auth-helpers": ["./packages/auth/index.ts"],
+      "@moderno/api-client": ["./packages/api-client/index.ts"],
+      "@moderno/dashboard": ["./packages/dashboard/index.ts"],
+      "@moderno/dashboard-helpers": ["./packages/dashboard-helpers/index.ts"],
+      "@moderno/product-registry": ["./packages/product-registry/index.ts"],
+      "@moderno/security": ["./packages/security/index.ts"],
+      "@moderno/types": ["./packages/types/index.ts"],
+      "@moderno/config": ["./packages/config/products.ts"],
+      "@moderno/billing-helpers": ["./packages/billing/index.ts"]
     }
   },
   "include": [
@@ -32,5 +43,5 @@
     "*.ts",
     "*.mts"
   ],
-  "exclude": ["node_modules", "apps", "packages", "product-boilerplate"]
+  "exclude": ["node_modules", "product-boilerplate"]
 }

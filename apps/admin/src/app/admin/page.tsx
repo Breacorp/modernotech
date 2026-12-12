@@ -440,7 +440,9 @@ export default function SuperAdminPage() {
         .from("global_users")
         .update({ status: newStatus })
         .eq("id", targetUser.id);
-    } catch (_) {}
+    } catch (err) {
+          console.error("Error:", err);
+        }
 
     setUsers((prev) =>
       prev.map((u) => {
@@ -501,7 +503,9 @@ export default function SuperAdminPage() {
         grant_notes: grantNote,
         granted_by: user?.id,
       });
-    } catch (_) {}
+    } catch (err) {
+          console.error("Error:", err);
+        }
 
     setUsers((prev) =>
       prev.map((u) => {
@@ -657,7 +661,9 @@ export default function SuperAdminPage() {
         await supabase.from("user_product_entitlements").delete().eq("user_id", targetUser.id);
         await supabase.from("global_profiles").delete().eq("id", targetUser.id);
         await supabase.from("global_users").delete().eq("id", targetUser.id);
-      } catch (_) {}
+      } catch (err) {
+          console.error("Error:", err);
+        }
 
       setUsers((prev) => prev.filter((u) => u.id !== targetUser.id));
       setActionSuccessMessage(`Cuenta ${targetUser.email} eliminada de Supabase.`);

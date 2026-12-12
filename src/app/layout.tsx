@@ -11,9 +11,9 @@ const outfit = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Moderno Tech — Tecnología para un mundo más moderno",
+  title: "Moderno Tech — Tecnología diseñada para avanzar.",
   description:
-    "Descubrí el ecosistema Moderno Tech: inteligencia artificial, software empresarial, tecnología y soluciones diseñadas para el mundo real.",
+    "Software, inteligencia artificial y plataformas conectadas: descubrí el ecosistema Moderno Tech, sus productos disponibles y cómo trabajamos.",
   keywords: [
     "Moderno Tech",
     "Moderno AI",
@@ -48,9 +48,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Moderno Tech — Tecnología para un mundo más moderno",
+    title: "Moderno Tech — Tecnología diseñada para avanzar.",
     description:
-      "Descubrí el ecosistema Moderno Tech: inteligencia artificial, software empresarial, tecnología y soluciones diseñadas para el mundo real.",
+      "Software, inteligencia artificial y plataformas conectadas: descubrí el ecosistema Moderno Tech, sus productos disponibles y cómo trabajamos.",
     url: "https://moderno.com.ar",
     siteName: "Moderno Tech",
     locale: "es_AR",

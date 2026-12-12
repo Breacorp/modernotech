@@ -1,4 +1,6 @@
-import { ProductMetadata } from '@moderno/types';
+import { CommercialPlan } from './commercial-plans';
+
+export { COMMERCIAL_PLANS } from './commercial-plans';
 
 export const ECOSISTEMA_PRODUCTOS: ProductMetadata[] = [
   {
@@ -7,7 +9,7 @@ export const ECOSISTEMA_PRODUCTOS: ProductMetadata[] = [
     description: 'Plataforma empresarial modular para gestionar ventas, clientes, finanzas, inventario, RRHH y operaciones.',
     subdomain: 'one.moderno.com.ar',
     category: 'erp',
-    isActiveByDefault: true
+    isActiveByDefault: false
   },
   {
     id: 'access',
@@ -31,7 +33,7 @@ export const ECOSISTEMA_PRODUCTOS: ProductMetadata[] = [
     description: 'Solución integral de comercio digital y tiendas online dentro del ecosistema Moderno Tech.',
     subdomain: 'mercato.moderno.com.ar',
     category: 'ecom',
-    isActiveByDefault: false
+    isActiveByDefault: true
   },
   {
     id: 'cinema',

@@ -2,7 +2,7 @@
 
 import React from "react";
 import { ProductItem } from "../types/products";
-import { ModernoBadge } from "./ModernoBadge";
+import { ModernoBadge } from "../../src/components/ModernoBadge";
 import { ProductIcon } from "./ProductIcon";
 
 interface ModernoProductCardProps {

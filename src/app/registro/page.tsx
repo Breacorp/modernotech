@@ -63,7 +63,9 @@ export default function RegistroPage() {
           await supabase.from("user_product_entitlements").upsert(entitlementsToInsert, {
             onConflict: "user_id,product_id",
           });
-        } catch (_) {}
+        } catch (err) {
+          console.error("Error updating user entitlements:", err);
+        }
 
         window.location.href = "/cuenta";
         return;

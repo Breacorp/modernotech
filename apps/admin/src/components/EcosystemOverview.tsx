@@ -17,10 +17,10 @@ export const EcosystemOverview: React.FC = () => {
           >
             Un ecosistema,
             <br />
-            cinco áreas.
+            seis áreas.
           </h2>
           <p className="mt-5 max-w-md text-pretty text-[15px] font-light leading-relaxed text-[var(--moderno-text-muted)] sm:text-base">
-            Productos independientes que comparten una misma identidad, acceso
+            Productos verificados del ecosistema Moderno Tech, con estado disponible y CTA de acceso
             y estándar de calidad.
           </p>
         </div>

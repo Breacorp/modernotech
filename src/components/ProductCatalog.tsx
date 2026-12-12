@@ -76,8 +76,23 @@ export const ProductCatalog: React.FC = () => {
       setExpanded(false);
     };
 
+    // AreaLink (ecosistema / destacados) preselecciona el área sin recargar.
+    const syncFromAreaEvent = (event: Event) => {
+      const area = (event as CustomEvent<string>).detail;
+      if (isProductArea(area)) {
+        setSelectedArea(area);
+        setExpanded(false);
+      }
+    };
+
     window.addEventListener("popstate", syncFromUrl);
-    return () => window.removeEventListener("popstate", syncFromUrl);
+    window.addEventListener("hashchange", syncFromUrl);
+    window.addEventListener("moderno:open-area", syncFromAreaEvent);
+    return () => {
+      window.removeEventListener("popstate", syncFromUrl);
+      window.removeEventListener("hashchange", syncFromUrl);
+      window.removeEventListener("moderno:open-area", syncFromAreaEvent);
+    };
   }, []);
 
   const filteredProducts = useMemo(() => {

@@ -65,7 +65,7 @@ export const PRODUCTS_REGISTRY: ProductItem[] = [
     description:
       "Archivos, copias de seguridad y espacios compartidos, accesibles desde cualquier dispositivo.",
     area: "cloud",
-    status: "AVAILABLE",
+    status: "COMING SOON",
     url: "https://cloud.moderno.com.ar/",
     icon: "cloud",
     order: 3,
@@ -101,7 +101,7 @@ export const PRODUCTS_REGISTRY: ProductItem[] = [
     description:
       "Interactuá con tu equipo usando las manos, sin tocarlo. Interacción espacial dentro del ecosistema Moderno.",
     area: "ai",
-    status: "AVAILABLE",
+    status: "COMING SOON",
     url: "https://air-gesture.moderno.com.ar",
     icon: "hand",
     order: 6,
@@ -252,7 +252,29 @@ export const PRODUCTS_REGISTRY: ProductItem[] = [
   },
 ];
 
-const byOrder = (a: ProductItem, b: ProductItem) => a.order - b.order;
+
+  {
+    id: "hosting",
+    name: "Hosting Premium",
+    tagline: "Servidores dedicados y reseller hosting.",
+    description: "Servidores dedicados, reseller hosting y registro de dominios corporativos.",
+    area: "cloud",
+    status: "AVAILABLE",
+    url: "https://hosting.moderno.com.ar/",
+    icon: "server",
+    order: 4,
+  },
+  {
+    id: "academy",
+    name: "Academia Online",
+    tagline: "Cursos de programación, IA y marketing.",
+    description: "Cursos de programación, IA, marketing y desarrollo de habilidades del futuro.",
+    area: "productivity",
+    status: "AVAILABLE",
+    url: "https://academy.moderno.com.ar/",
+    icon: "graduation",
+    order: 5,
+  },const byOrder = (a: ProductItem, b: ProductItem) => a.order - b.order;
 
 export const CATALOG_PRODUCTS = PRODUCTS_REGISTRY.filter(
   (product) => product.status === "AVAILABLE"

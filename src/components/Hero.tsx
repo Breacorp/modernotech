@@ -21,27 +21,26 @@ export const Hero: React.FC = () => {
         <div className="max-w-2xl">
           <TextReveal immediate>
             <h1 className="text-balance text-5xl font-medium leading-[0.98] tracking-[-0.055em] text-[var(--moderno-text)] sm:text-6xl lg:text-7xl">
-              Tecnología para un mundo{" "}
+              Tecnología diseñada{" "}
               <span className="text-[var(--moderno-accent-light)]">
-                más moderno.
+                para avanzar.
               </span>
             </h1>
           </TextReveal>
 
           <Reveal immediate delay={0.1} duration="emphasis">
             <p className="mt-7 max-w-xl text-pretty text-base font-light leading-relaxed text-[var(--moderno-text-muted)] sm:text-lg">
-              Diseñamos plataformas SaaS, inteligencia artificial e
-              infraestructura conectada. Usá nuestros servicios o lanzá tu propia
-              empresa tecnológica con tu marca, tus precios y tus clientes, sin
-              desarrollar nada.
+              Software, inteligencia artificial y plataformas conectadas para
+              transformar la manera de trabajar, crear y vivir. Diseñamos,
+              desarrollamos y operamos cada producto del ecosistema.
             </p>
           </Reveal>
 
           <Reveal immediate delay={0.2} duration="standard">
-            <div className="mt-9 inline-block">
+            <div className="mt-9 flex flex-wrap items-center gap-3">
               <MagneticButton strength={0.32}>
                 <ModernoButton
-                  href="#ecosistema"
+                  href="#destacados"
                   size="lg"
                   icon={
                     <svg
@@ -60,10 +59,30 @@ export const Hero: React.FC = () => {
                     </svg>
                   }
                 >
-                  Explorar el ecosistema
+                  Explorar productos
                 </ModernoButton>
               </MagneticButton>
+              <ModernoButton href="#compania" variant="secondary" size="lg">
+                Conocer Moderno
+              </ModernoButton>
             </div>
+          </Reveal>
+
+          <Reveal immediate delay={0.28} duration="standard">
+            <ul className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] font-light text-[var(--moderno-text-subtle)]">
+              <li className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--moderno-accent-light)]" aria-hidden="true" />
+                Software propio
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--moderno-accent-light)]" aria-hidden="true" />
+                Una cuenta para todo el ecosistema
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--moderno-accent-light)]" aria-hidden="true" />
+                Hecho en Argentina
+              </li>
+            </ul>
           </Reveal>
         </div>
 

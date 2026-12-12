@@ -7,12 +7,25 @@ import { useModernoAuth } from "../hooks/useModernoAuth";
 
 const NAV_LINKS = [
   { label: "Ecosistema", href: "/#ecosistema" },
+  { label: "Productos", href: "/#destacados" },
+  { label: "Servicios", href: "/#soluciones" },
+  { label: "Portfolio", href: "/#portfolio" },
+  { label: "Tecnologías", href: "/#tecnologias" },
   { label: "Compañía", href: "/#compania" },
-  { label: "Ayuda", href: "/ayuda" },
+  { label: "Contacto", href: "/#contacto" },
 ];
 
 export const ModernoNavbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Header transparente sobre el hero; sólido y compacto al desplazarse.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
   const mobileCloseRef = useRef<HTMLButtonElement>(null);
   const { isAuthenticated, signOut } = useModernoAuth();
@@ -66,8 +79,18 @@ export const ModernoNavbar: React.FC = () => {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-[var(--moderno-background-alt)]/95 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8 lg:px-10">
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? "border-b border-white/[0.06] bg-[var(--moderno-background-alt)]/95 backdrop-blur-xl"
+            : "border-b border-transparent bg-transparent"
+        }`}
+      >
+        <div
+          className={`mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 transition-all duration-300 sm:px-8 lg:px-10 ${
+            scrolled ? "h-16" : "h-20"
+          }`}
+        >
           <a
             href="/"
             className="moderno-focus flex shrink-0 items-center gap-2.5 rounded-full"

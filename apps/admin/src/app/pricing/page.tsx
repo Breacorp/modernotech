@@ -5,6 +5,15 @@ import { ModernoBackground } from "../../components/ModernoBackground";
 import { ModernoNavbar } from "../../components/ModernoNavbar";
 import { Footer } from "../../components/Footer";
 import { supabase } from "../../lib/supabase";
+import { COMMERCIAL_PLANS } from "@moderno/config/products";
+
+// Helper para obtener datos de un plan por ID
+const getPlanPrice = (planId: string, billingCycle: "monthly" | "annual"): number => {
+  const plan = COMMERCIAL_PLANS.find((p) => p.id === planId);
+  if (!plan) return 0;
+  if (billingCycle === "annual" && plan.priceUsdAnnual !== undefined) return plan.priceUsdAnnual;
+  return plan.priceUsdMonthly !== undefined ? plan.priceUsdMonthly : 0;
+};
 
 type PricingCategory = "all" | "cloud" | "play" | "access" | "suite" | "cleaner";
 
@@ -176,7 +185,7 @@ export default function PricingPage() {
                     <span className="text-[10px] font-mono text-white/40 uppercase">PRECIO UNIFICADO</span>
                     <div className="my-2 flex items-baseline justify-center gap-1">
                       <span className="text-4xl font-black text-white">
-                        {billingCycle === "annual" ? "$15.99" : "$19.99"}
+                        ${getPlanPrice("suite-bundle", billingCycle === "annual" ? "annual" : "monthly")}
                       </span>
                       <span className="text-xs text-[#94A3B8] font-mono">/ mes</span>
                     </div>
@@ -222,7 +231,7 @@ export default function PricingPage() {
 
                   <div className="mb-6 flex items-baseline gap-1">
                     <span className="text-4xl font-black text-white">
-                      {billingCycle === "annual" ? "$2.99" : "$3.99"}
+                      {getPlanPrice("cloud-individual", billingCycle === "annual" ? "annual" : "monthly")}
                     </span>
                     <span className="text-xs text-[#94A3B8] font-mono">/ mes (200 GB)</span>
                   </div>
@@ -272,7 +281,7 @@ export default function PricingPage() {
 
                   <div className="mb-6 flex items-baseline gap-1">
                     <span className="text-4xl font-black text-white">
-                      {billingCycle === "annual" ? "$7.99" : "$9.99"}
+                      {getPlanPrice("cloud-family", billingCycle === "annual" ? "annual" : "monthly")}
                     </span>
                     <span className="text-xs text-[#94A3B8] font-mono">/ mes (2 TB / 5 Miembros)</span>
                   </div>
@@ -318,7 +327,7 @@ export default function PricingPage() {
 
                   <div className="mb-6 flex items-baseline gap-1">
                     <span className="text-4xl font-black text-white">
-                      {billingCycle === "annual" ? "$15.99" : "$19.99"}
+                      {getPlanPrice("cloud-studio", billingCycle === "annual" ? "annual" : "monthly")}
                     </span>
                     <span className="text-xs text-[#94A3B8] font-mono">/ mes (6 TB)</span>
                   </div>
@@ -436,7 +445,7 @@ export default function PricingPage() {
 
                   <div className="mb-6 flex items-baseline gap-1">
                     <span className="text-4xl font-black text-white">
-                      {billingCycle === "annual" ? "$3.99" : "$4.99"}
+                      {getPlanPrice("play-vip", billingCycle === "annual" ? "annual" : "monthly")}
                     </span>
                     <span className="text-xs text-[#94A3B8] font-mono">/ mes</span>
                   </div>
@@ -539,7 +548,7 @@ export default function PricingPage() {
 
                   <div className="mb-6 flex items-baseline gap-1">
                     <span className="text-4xl font-black text-white">
-                      {billingCycle === "annual" ? "$39.00" : "$49.00"}
+                      {getPlanPrice("access-consorcio", billingCycle === "annual" ? "annual" : "monthly")}
                     </span>
                     <span className="text-xs text-[#94A3B8] font-mono">/ mes por edificio</span>
                   </div>
@@ -666,7 +675,9 @@ export default function PricingPage() {
                     AI Optimizer, modo developer (Xcode/node_modules) y snapshots con rollback.
                   </p>
                   <div className="mb-6 flex items-baseline gap-1">
-                    <span className="text-4xl font-black text-white">$49.99</span>
+                    <span className="text-4xl font-black text-white">
+                      {getPlanPrice("cleaner-pro", billingCycle === "annual" ? "annual" : "monthly")}
+                    </span>
                     <span className="text-xs text-[#94A3B8] font-mono">/ de por vida (5 Macs)</span>
                   </div>
                   <div className="space-y-3 text-xs text-[#94A3B8] font-light border-t border-white/[0.06] pt-6 mb-8">
@@ -703,7 +714,9 @@ export default function PricingPage() {
                     Para equipos de desarrollo con hasta 15 Macs y despliegue MDM.
                   </p>
                   <div className="mb-6 flex items-baseline gap-1">
-                    <span className="text-4xl font-black text-white">$89.99</span>
+                    <span className="text-4xl font-black text-white">
+                      {getPlanPrice("cleaner-studio", billingCycle === "annual" ? "annual" : "monthly")}
+                    </span>
                     <span className="text-xs text-[#94A3B8] font-mono">/ año</span>
                   </div>
                   <div className="space-y-3 text-xs text-[#94A3B8] font-light border-t border-white/[0.06] pt-6 mb-8">

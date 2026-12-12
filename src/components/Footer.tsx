@@ -6,6 +6,7 @@ const FOOTER_GROUPS = [
     title: "Productos",
     links: [
       { label: "Explorar ecosistema", href: "/#ecosistema" },
+      { label: "Destacados", href: "/#destacados" },
       { label: "Catálogo completo", href: "/#productos" },
       { label: "En desarrollo", href: "/#roadmap" },
       { label: "Precios", href: "/pricing" },
@@ -15,6 +16,10 @@ const FOOTER_GROUPS = [
     title: "Empresa",
     links: [
       { label: "Compañía", href: "/#compania" },
+      { label: "Soluciones", href: "/#soluciones" },
+      { label: "Cómo trabajamos", href: "/#proceso" },
+      { label: "Moderno ID", href: "/#moderno-id" },
+      { label: "Contacto", href: "/#contacto" },
       {
         label: "GitHub",
         href: "https://github.com/Breacorp",
@@ -72,6 +77,12 @@ export const Footer: React.FC = () => {
             <p className="mt-5 text-xs text-[var(--moderno-text-subtle)]">
               Buenos Aires, Argentina
             </p>
+            <a
+              href="mailto:contacto@moderno.com.ar"
+              className="moderno-focus mt-2 inline-block rounded text-xs font-light text-[var(--moderno-text-subtle)] underline-offset-4 transition-colors hover:text-[var(--moderno-text)] hover:underline"
+            >
+              contacto@moderno.com.ar
+            </a>
           </div>
 
           {FOOTER_GROUPS.map((group) => (
