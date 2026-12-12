@@ -6,12 +6,14 @@ import { ModernoButton } from "./ModernoButton";
 import { useModernoAuth } from "../hooks/useModernoAuth";
 
 const NAV_LINKS = [
-  { label: "Ecosistema", href: "/#ecosistema" },
-  { label: "Precios", href: "/pricing" },
-  { label: "Pay", href: "https://pay.moderno.com.ar" },
-  { label: "Ads", href: "/ads" },
-  { label: "Compañía", href: "/#compania" },
-  { label: "Ayuda", href: "/ayuda" },
+  { label: "Inicio", href: "/" },
+  { label: "Servicios", href: "/#servicios" },
+  { label: "Modalidades", href: "/#modalidades" },
+  { label: "Productos", href: "/#productos" },
+  { label: "Tecnologías", href: "/#tecnologias" },
+  { label: "Factory" },
+  { label: "Portfolio", href: "/#proyectos" },
+  { label: "Contacto", href: "/#contacto" },
 ];
 
 export const ModernoNavbar: React.FC = () => {
